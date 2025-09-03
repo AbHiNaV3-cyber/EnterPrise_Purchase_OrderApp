@@ -1,0 +1,74 @@
+### Testing Service
+http://localhost:4004/odata/v4/CatalogService/
+
+### Service Metadata
+http://localhost:4004/odata/v4/CatalogService/$metadata/
+
+### Get All Purchase Orders
+
+http://localhost:4004/odata/v4/CatalogService/POs
+
+### Purchase Order by ID
+
+http://localhost:4004/odata/v4/CatalogService/POs/74867AD200E41EDBA5D8B0C98DC28052
+
+### GET TOp 2 Employees
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+
+
+### GET Employee Data using Pagination
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$top=2&skip=2
+
+### Post Call - Creating New Employees
+
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+
+Content-Type: application/json
+{
+    
+    "nameFirst": "Ananya",
+      "nameMiddle": null,
+      "nameLast": "Biswas",
+      "nameInitials": null,
+      "sex": "F",
+      "language": "E",
+      "phoneNumber": null,
+      "email": "ananya.biswas@ey.com",
+      "loginName": "BISWASAN",
+      "Currency_code": "USD",
+      "salaryAmount": 95000,
+      "accountNumber": "9988776655",
+      "bankId": "12100035",
+      "bankName": "My Bank of San Francisco"
+}
+
+###Using Filter
+
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter= bankName eq 'My Bank of San Francisco'
+
+###Update employee Salary
+PATCH http://localhost:4004/CatalogService/EmployeeSet/02BD2137-0890-1EEA-A6C2-BB55C198E8DB
+Content-Type: application/json
+
+{
+    "salaryAmount": 1200002,
+    "Currency_code": "EUR"
+}
+
+### Boost Action
+
+POST http://localhost:4004/odata/v4/CatalogService/POs/74867AD200E41EDBA5D8B0C98DC28052/CatalogService.boost
+Content-Type: application/json
+
+{}
+
+### Largest PO Value 
+
+GET http://localhost:4004/odata/v4/CatalogService/POs/4867AD200E41EDBA5D8B0C98DC28052/CatalogService.largestOrder
+Content-Type: application/json
+
+{}
+
+
+### Read Employee DAta with custom Entity (we can write our own custom logic by the cds file myservice.cds)
+GET http://localhost:4004/odata/v4/mysrvdemo/ReadEmployeeSrv/02BD2137-0890-1EEA-A6C2-BB55C198A7FB
